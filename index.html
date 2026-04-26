@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Momentum - Personal mission control for focus, execution, and consistency." />
+    <title>Momentum | Personal Mission Control</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="landing-page" class="landing-page">
+      <div class="landing-card panel">
+        <div class="landing-shell">
+          <div class="landing-intro">
+            <p class="landing-kicker">Momentum</p>
+            <h1>Personal Mission Control for Focused Work</h1>
+            <p class="landing-copy">
+              Plan missions, track habits, build streaks, and keep your progress private and secure.
+            </p>
+          </div>
+
+          <form id="auth-form" class="auth-form">
+            <h2 class="auth-title">Sign in to continue</h2>
+            <label>
+              Email
+              <input id="auth-email" type="email" required autocomplete="email" placeholder="name@email.com" />
+            </label>
+            <label>
+              Password
+              <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters" />
+            </label>
+            <button class="btn" type="submit">Enter Dashboard</button>
+            <p id="auth-error" class="auth-error"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div id="app-shell" class="app hidden">
+        <header class="topbar panel">
+          <div>
+            <h1>Momentum: Beat Decision Paralysis</h1>
+            <p>You are not lazy - your priorities are noisy. Momentum helps you decide what to do first and stay consistent daily.</p>
+          </div>
+          <div class="header-actions">
+            <span id="user-chip" class="user-chip"></span>
+            <button id="demo-btn" class="btn ghost" type="button">Start Demo</button>
+            <button id="theme-btn" class="btn ghost">Quick Theme</button>
+            <button id="signout-btn" class="btn ghost" type="button">Sign Out</button>
+          </div>
+        </header>
+
+      <section class="grid top-grid" id="missions">
+        <article class="panel">
+          <h2><span class="section-icon">🧭</span>Create Mission</h2>
+          <form id="quest-form">
+            <label>Title <input id="quest-title" maxlength="80" required /></label>
+            <label>Impact (1-5) <input id="quest-impact" type="range" min="1" max="5" value="3" /></label>
+            <label>Urgency (1-5) <input id="quest-urgency" type="range" min="1" max="5" value="3" /></label>
+            <label>Est. Minutes <input id="quest-minutes" type="number" min="5" step="5" value="30" /></label>
+            <label>Due date <input id="quest-due" type="date" /></label>
+            <button class="btn" type="submit">Add Mission</button>
+          </form>
+        </article>
+
+        <article class="panel" id="stats">
+          <h2><span class="section-icon">📊</span>Player Stats</h2>
+          <div class="stats">
+            <div><span>Level</span><strong id="level">1</strong></div>
+            <div><span>XP</span><strong id="xp">0</strong></div>
+            <div><span>Streak</span><strong id="streak">0 days</strong></div>
+            <div><span>Focus</span><strong id="focus">0 min</strong></div>
+          </div>
+          <div class="xp-bar"><span id="xp-fill"></span></div>
+          <p id="smart-pick" class="smart-pick">No missions yet. Add one and Momentum will pick your best next move.</p>
+        </article>
+
+        <article class="panel" id="focus">
+          <h2><span class="section-icon">⏱️</span>Focus Sprint</h2>
+          <p id="timer">30:00</p>
+          <div class="row timer-preset-row">
+            <button id="timer-plus-15" class="btn ghost" type="button">+15m</button>
+            <button id="timer-plus-30" class="btn ghost" type="button">+30m</button>
+            <button id="timer-plus-60" class="btn ghost" type="button">+1h</button>
+          </div>
+          <div class="row timer-action-row">
+            <button id="start-timer" class="btn">Start</button>
+            <button id="reset-timer" class="btn ghost">Reset</button>
+          </div>
+          <small>Complete sprints to earn XP and improve streak quality.</small>
+        </article>
+      </section>
+
+      <section class="grid mid-grid">
+        <article class="panel">
+          <h2><span class="section-icon">🗂️</span>Smart Backlog</h2>
+          <div class="backlog-toolbar">
+            <div class="backlog-search-row">
+              <input id="search" aria-label="Search missions" />
+              <select id="sort-mode">
+                <option value="smart">Sort: Smart Score</option>
+                <option value="due">Sort: Due Date</option>
+                <option value="impact">Sort: Impact</option>
+              </select>
+            </div>
+            <div class="backlog-view-row">
+              <button id="view-active" class="btn ghost active-view" type="button">Active</button>
+              <button id="view-completed" class="btn ghost" type="button">Completed</button>
+              <button id="view-all" class="btn ghost" type="button">All</button>
+            </div>
+          </div>
+          <div id="quest-list" class="quest-list"></div>
+        </article>
+
+        <article class="panel" id="habits">
+          <h2><span class="section-icon">🔥</span>Habit Tracker</h2>
+          <div class="row">
+            <input id="habit-input" maxlength="40" aria-label="Habit name" />
+            <button id="add-habit" class="btn">Add</button>
+          </div>
+          <div id="habit-list" class="habit-list"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="achievements">
+        <h2><span class="section-icon">🏆</span>Achievements</h2>
+        <p id="achievements-status" class="muted">0 / 0 unlocked</p>
+        <form id="achievement-form" class="achievement-form">
+          <input id="achievement-name" maxlength="48" required aria-label="Achievement name" />
+          <select id="achievement-metric">
+            <option value="completedMissions">Completed Missions</option>
+            <option value="focusMinutes">Focus Minutes</option>
+            <option value="streakDays">Streak Days</option>
+            <option value="totalCreated">Missions Created</option>
+            <option value="habitChecks">Habit Checks</option>
+          </select>
+          <input id="achievement-target" type="number" min="1" value="5" required />
+          <button class="btn" type="submit">Create</button>
+        </form>
+        <div id="badges" class="badges"></div>
+      </section>
+    </div>
+
+    <template id="quest-template">
+      <article class="quest">
+        <div class="quest-top">
+          <div>
+            <h3 class="qt"></h3>
+            <p class="qm"></p>
+          </div>
+          <button class="btn complete complete-top">Complete</button>
+        </div>
+        <div class="row actions-row quest-bottom">
+          <span class="pill score"></span>
+          <div class="row action-buttons">
+            <button class="btn ghost edit">Edit</button>
+            <button class="btn ghost delete">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="habit-template">
+      <article class="habit">
+        <div>
+          <strong class="hn"></strong>
+          <small class="hs"></small>
+        </div>
+        <div class="row actions-row">
+          <button class="btn check">Done Today</button>
+          <button class="btn ghost edit-habit">Edit</button>
+          <button class="btn ghost delete-habit">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <div id="toast" class="toast"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

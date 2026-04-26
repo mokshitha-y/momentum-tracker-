@@ -1,0 +1,10 @@
+{
+  "name": "Momentum Personal Mission Control",
+  "short_name": "Momentum",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d1f",
+  "theme_color": "#7c5cff",
+  "description": "Personal mission planner that ranks your tasks, tracks habits, and rewards consistency.",
+  "icons": []
+}
